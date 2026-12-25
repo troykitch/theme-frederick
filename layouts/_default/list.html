@@ -1,0 +1,25 @@
+{{ define "main" }}
+	{{ if eq .Kind "taxonomy" }}
+		{{/* /categories/: a list of every category. */}}
+		<main>
+			<h1>{{ .Title }}</h1>
+			<ul>
+				{{ range .Pages }}
+					<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> ({{ len .Pages }})</li>
+				{{ end }}
+			</ul>
+		</main>
+	{{ else }}
+		{{/* One category, or a section such as /2026/. */}}
+		{{ $paginator := .Paginate .RegularPages 15 }}
+		<main class="h-feed">
+			<h1 class="p-name">{{ .Title }}</h1>
+
+			{{ range $paginator.Pages }}
+				{{ partial "post-entry.html" . }}
+			{{ end }}
+
+			{{ partial "pagination.html" $paginator }}
+		</main>
+	{{ end }}
+{{ end }}

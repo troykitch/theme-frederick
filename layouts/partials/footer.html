@@ -1,0 +1,7 @@
+<footer>
+	<p>{{ .Site.Params.author.name }} | <a href="{{ "feed.xml" | relURL }}">RSS</a></p>
+</footer>
+{{/* Scripts added by Micro.blog plug-ins. */}}
+{{ range .Site.Params.plugins_js }}
+	<script src="{{ . | relURL }}"></script>
+{{ end }}

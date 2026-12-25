@@ -1,0 +1,6 @@
+{{ with .Site.Params.author }}
+	<p class="p-author h-card">
+		<img class="u-photo" src="{{ .avatar }}" width="48" height="48" alt="">
+		<a class="p-name u-url" rel="author" href="{{ "/" | absURL }}">{{ .name }}</a>
+	</p>
+{{ end }}

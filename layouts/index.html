@@ -1,0 +1,14 @@
+{{ define "main" }}
+	{{/* 15 posts per page matches the current troykitch.com setting. */}}
+	{{ $paginator := .Paginate (where .Site.RegularPages "Type" "post") 15 }}
+	<main class="h-feed">
+		<h1 class="p-name">{{ .Site.Title }}</h1>
+		{{ partial "author.html" . }}
+
+		{{ range $paginator.Pages }}
+			{{ partial "post-entry.html" . }}
+		{{ end }}
+
+		{{ partial "pagination.html" $paginator }}
+	</main>
+{{ end }}

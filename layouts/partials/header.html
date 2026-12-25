@@ -1,0 +1,10 @@
+<header>
+	<p><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></p>
+	<nav aria-label="Main">
+		<ul>
+			{{ range .Site.Menus.main }}
+				<li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+			{{ end }}
+		</ul>
+	</nav>
+</header>

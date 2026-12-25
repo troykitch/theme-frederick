@@ -1,0 +1,28 @@
+{{ define "main" }}
+	<main>
+		{{ if eq .Type "post" }}
+			<article class="h-entry">
+				{{ with .Title }}<h1 class="p-name">{{ . }}</h1>{{ end }}
+				<p><a class="u-url" href="{{ .Permalink }}"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "January 2, 2006" }}</time></a></p>
+
+				<div class="e-content">
+					{{ .Content }}
+				</div>
+
+				{{ with .GetTerms "categories" }}
+					<p>Categories:
+						{{ range $index, $term := . }}{{ if $index }}, {{ end }}<a class="p-category" href="{{ $term.RelPermalink }}">{{ $term.Title }}</a>{{ end }}
+					</p>
+				{{ end }}
+
+				{{ partial "author.html" . }}
+			</article>
+		{{ else }}
+			{{/* Standalone pages, such as About: no date or author. */}}
+			<article>
+				{{ with .Title }}<h1>{{ . }}</h1>{{ end }}
+				{{ .Content }}
+			</article>
+		{{ end }}
+	</main>
+{{ end }}

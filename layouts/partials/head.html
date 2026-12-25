@@ -1,1 +1,12 @@
-{{ partial "microblog_head.html" . }}
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	{{/* Untitled posts use the start of their text, or the date if they have no text. */}}
+	{{ $title := .Title }}
+	{{ if and (not $title) .IsPage }}
+		{{ $title = .Summary | plainify | htmlUnescape | truncate 60 | strings.TrimSpace }}
+		{{ if not $title }}{{ $title = .Date.Format "January 2, 2006" }}{{ end }}
+	{{ end }}
+	<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $title }} | {{ .Site.Title }}{{ end }}</title>
+	{{ partial "microblog_head.html" . }}
+</head>
