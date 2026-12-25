@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-    {{ partial "head.html" . }}
+    <head>
+        {{ partial "head.html" . }}
+        {{/* The archive and photos templates set their own title, because Hugo treats them as the home page. */}}
+        <title>{{ block "title" . }}
+            {{- /* Untitled posts use the start of their text, or the date if they have no text. */ -}}
+            {{- $title := .Title -}}
+            {{- if and (not $title) .IsPage -}}
+                {{- $title = .Summary | plainify | htmlUnescape | truncate 60 | strings.TrimSpace -}}
+                {{- if not $title }}{{ $title = .Date.Format "January 2, 2006" }}{{ end -}}
+            {{- end -}}
+            {{- if .IsHome }}{{ .Site.Title }}{{ else }}{{ $title }} | {{ .Site.Title }}{{ end -}}
+        {{ end }}</title>
+    </head>
     <body>
         {{ partial "header.html" . }}
         {{ block "main" . }}{{ end }}

@@ -1,4 +1,8 @@
+{{ define "title" }}Archive | {{ .Site.Title }}{{ end }}
+
 {{ define "main" }}
+<main>
+	<h1>Archive</h1>
 
 	{{ $list := ($.Site.GetPage "taxonomyTerm" "categories").Pages }}
 	{{ if gt (len $list) 0 }}
@@ -24,4 +28,5 @@
 		{{ end }}
 	</div>
 
+</main>
 {{ end }}
